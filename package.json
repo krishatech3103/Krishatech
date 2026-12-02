@@ -1,11 +1,11 @@
 {
   "name": "krishatech",
   "version": "1.0.0",
-  "description": "Krisha Tech - affordable professional websites for Indian small businesses",
+  "description": "Krisha Tech - high-performance 3D websites for modern businesses and brands",
   "main": "index.html",
   "scripts": {
-    "dev": "npx -y serve .",
-    "start": "npx -y serve .",
+    "dev": "node dev-server.js",
+    "start": "node dev-server.js",
     "build": "echo 'Static build ready'",
     "deploy": "wrangler deploy",
     "preview": "wrangler dev"
@@ -16,7 +16,7 @@
   "keywords": [
     "krisha-tech",
     "web-development",
-    "small-business-websites",
+    "business-websites",
     "whatsapp-integration",
     "static-website"
   ],
