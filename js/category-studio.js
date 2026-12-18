@@ -1,11 +1,6 @@
-/**
- * Krisha Tech - Business Category Studio & Interactive 3D Experience
- * Enables category switching, 3D device morphing, interactive ROI calculator, and dynamic WhatsApp flows.
- */
-
+/* Category selection and a transparent website estimate; no decorative animation. */
 (function () {
   'use strict';
-
   const BUSINESS_CATEGORIES = {
     clinic: {
       id: 'clinic',
@@ -14,14 +9,14 @@
       badge: 'High Conversion for Doctors',
       icon: '🏥',
       color: '#06b6d4',
-      headline: 'Build Trust with Patients & Book Appointments Instantly on WhatsApp',
+      headline: 'Build Trust with Patients & Send Appointment Enquiries on WhatsApp',
       description: 'Designed specifically for general physicians, dentists, pediatricians, eye specialists, physiotherapists, diagnostic pathology labs, and healthcare centers.',
       features: [
         '👨‍⚕️ Doctor profile, degrees & credentials showcase',
         '📅 OPD timings & consultation fee transparency',
         '💬 1-tap WhatsApp direct appointment booking',
         '📍 Interactive clinic location & Google directions',
-        '⭐ Patient testimonials & Google Reviews integration',
+        '⭐ Patient testimonials & review highlights',
         '🛡️ Emergency call dialer with one-tap mobile trigger'
       ],
       pages: ['Home / Clinic Overview', 'Doctor Profile & Specialities', 'Treatments & Services', 'Patient Reviews & FAQ', 'OPD Timings & Schedule', 'Contact & Direction Map'],
@@ -86,13 +81,13 @@
       badge: 'Visual Portfolio Focus',
       icon: '🎉',
       color: '#ec4899',
-      headline: 'Stunning 3D Visual Gallery to Win Dream Weddings & Big Events',
+      headline: 'A clear portfolio for your events and wedding work',
       description: 'Built for wedding mandap decorators, floral artists, event planners, banquet halls, birthday decorators, and catering services.',
       features: [
-        '📸 High-resolution photo galleries categorized by event type',
+        '📸 Photo galleries categorized by event type',
         '💒 Wedding stage, haldi, mehendi & reception theme showcases',
         '🍽️ Catering menu options & package pricing details',
-        '📅 Real-time date availability inquiry on WhatsApp',
+        '📅 Date availability inquiry on WhatsApp',
         '💬 Video testimonial highlights & customer quotes',
         '📋 Clear breakdown of included decor equipment'
       ],
@@ -200,319 +195,73 @@
       whatsappMsg: "Hi Krisha Tech, I am interested in the ₹2,999 website package for my Automobile Garage / Detailing business. Please share details!"
     }
   };
-
-  /* ==========================================================================
-     Category Studio Controller
-     ========================================================================== */
-  class CategoryStudio {
-    constructor() {
-      this.currentCategory = 'clinic';
-      this.currentDevice = 'desktop';
-      this.initTabs();
-      this.initDeviceSwitcher();
-      this.init3DDeviceTilt();
-      this.render();
-    }
-
-    initTabs() {
-      const tabButtons = document.querySelectorAll('.category-tab-btn[data-category]');
-      tabButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const catId = btn.dataset.category;
-          if (BUSINESS_CATEGORIES[catId]) {
-            this.currentCategory = catId;
-            tabButtons.forEach(b => {
-              const active = b === btn;
-              b.classList.toggle('active', active);
-              b.setAttribute('aria-selected', String(active));
-            });
-            this.render();
-
-            // Smoothly center the tab within its container ONLY (never jump or trigger window scroll)
-            const tabsContainer = btn.parentElement;
-            if (tabsContainer && tabsContainer.scrollWidth > tabsContainer.clientWidth) {
-              const scrollLeft = btn.offsetLeft - (tabsContainer.clientWidth / 2) + (btn.offsetWidth / 2);
-              tabsContainer.scrollTo({
-                left: Math.max(0, scrollLeft),
-                behavior: 'smooth'
-              });
-            }
-          }
-        });
-      });
-    }
-
-    initDeviceSwitcher() {
-      const deviceButtons = document.querySelectorAll('.device-switch-btn[data-device]');
-      deviceButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const device = btn.dataset.device;
-          this.currentDevice = device;
-          deviceButtons.forEach(b => {
-            const active = b === btn;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-pressed', String(active));
-          });
-          const mockupContainer = document.getElementById('studio-mockup-frame');
-          if (mockupContainer) {
-            mockupContainer.className = `studio-device-frame device-${device}`;
-          }
-        });
-      });
-    }
-
-    init3DDeviceTilt() {
-      const frame = document.getElementById('studio-mockup-frame');
-      if (!frame) return;
-
-      const stage = frame.parentElement;
-      if (!stage) return;
-
-      let mouseX = 0, mouseY = 0;
-      let curX = 0, curY = 0;
-      let isHovered = false;
-
-      stage.addEventListener('mouseenter', () => {
-        isHovered = true;
-      });
-
-      stage.addEventListener('mousemove', (e) => {
-        const rect = stage.getBoundingClientRect();
-        mouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-        mouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      });
-
-      stage.addEventListener('mouseleave', () => {
-        isHovered = false;
-        frame.style.transform = '';
-      });
-
-      const loop = () => {
-        if (isHovered) {
-          const rotY = mouseX * 14;
-          const rotX = -mouseY * 12;
-          curX += (rotX - curX) * 0.12;
-          curY += (rotY - curY) * 0.12;
-          frame.style.transform = `perspective(1200px) rotateX(${curX.toFixed(2)}deg) rotateY(${curY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
-        }
-        requestAnimationFrame(loop);
-      };
-      loop();
-    }
-
-    render() {
-      const data = BUSINESS_CATEGORIES[this.currentCategory];
-      if (!data) return;
-
-      // Update text details
-      const badgeEl = document.getElementById('studio-cat-badge');
-      const headlineEl = document.getElementById('studio-cat-headline');
-      const descEl = document.getElementById('studio-cat-desc');
-      const featuresEl = document.getElementById('studio-cat-features');
-      const pagesEl = document.getElementById('studio-cat-pages');
-      const ctaEl = document.getElementById('studio-cat-cta');
-      const statsBadgeEl = document.getElementById('studio-cat-stats');
-
-      if (badgeEl) {
-        badgeEl.textContent = `${data.icon} ${data.tag} • ${data.badge}`;
-        badgeEl.style.borderColor = data.color;
-      }
-      if (headlineEl) headlineEl.textContent = data.headline;
-      if (descEl) descEl.textContent = data.description;
-      if (statsBadgeEl) statsBadgeEl.textContent = `📈 ${data.stats}`;
-
-      if (featuresEl) {
-        featuresEl.innerHTML = data.features.map(f => `<li>${f}</li>`).join('');
-      }
-
-      if (pagesEl) {
-        pagesEl.innerHTML = data.pages.map((p, idx) => `
-          <div class="studio-page-chip">
-            <span class="chip-num">0${idx + 1}</span>
-            <span class="chip-title">${p}</span>
-          </div>
-        `).join('');
-      }
-
-      if (ctaEl) {
-        ctaEl.textContent = data.ctaText;
-        ctaEl.href = `https://wa.me/917083330914?text=${encodeURIComponent(data.whatsappMsg)}`;
-      }
-
-      // Update Live Interactive Mockup Screen
-      const screenEl = document.getElementById('studio-screen-content');
-      if (screenEl) {
-        screenEl.style.setProperty('--cat-color', data.color);
-        screenEl.innerHTML = `
-          <div class="mockup-header-bar">
-            <div class="mockup-logo-pill">
-              <span class="mockup-icon">${data.icon}</span>
-              <div class="mockup-title-group">
-                <strong>${data.previewTitle}</strong>
-                <span>${data.previewSub}</span>
-              </div>
-            </div>
-            <div class="mockup-action-pill">
-              <span class="mockup-live-dot"></span> WhatsApp Live
-            </div>
-          </div>
-          <div class="mockup-hero-banner" style="background: linear-gradient(135deg, rgba(23, 29, 59, 0.95), rgba(16, 21, 45, 0.98)), radial-gradient(circle at top right, ${data.color}33, transparent 70%);">
-            <span class="mockup-eyebrow">${data.tag}</span>
-            <h4>${data.headline}</h4>
-            <div class="mockup-pill-row">
-              <span class="mockup-tag">₹2,999 One-Time</span>
-              <span class="mockup-tag">₹0 Monthly Hosting</span>
-              <span class="mockup-tag">SSL Secured</span>
-            </div>
-          </div>
-          <div class="mockup-features-grid">
-            ${data.features.slice(0, 4).map(f => `
-              <div class="mockup-mini-card">
-                <span>${f}</span>
-              </div>
-            `).join('')}
-          </div>
-          <div class="mockup-cta-strip">
-            <div class="mockup-wa-btn" style="background: ${data.color}; color: #0a0e1e; font-weight: 800;">
-              💬 Book / Inquire on WhatsApp
-            </div>
-          </div>
-        `;
-      }
-    }
-  }
-
-  /* ==========================================================================
-     Interactive 3D Website Cost & ROI Calculator
-     ========================================================================== */
-  class ROICalculator {
-    constructor() {
-      this.basePrice = 2999;
-      this.domainPrice = 0; // 0 if user has domain, 899 if needed
-      this.amcPrice = 0;    // 0 or 1499
-      this.seoPrice = 0;    // 0 or 499
-
-      this.initEvents();
-      this.calculate();
-    }
-
-    initEvents() {
-      const domainToggle = document.getElementById('calc-domain-toggle');
-      const amcToggle = document.getElementById('calc-amc-toggle');
-      const seoToggle = document.getElementById('calc-seo-toggle');
-      const categorySelect = document.getElementById('calc-category-select');
-
-      if (domainToggle) {
-        domainToggle.addEventListener('change', (e) => {
-          this.domainPrice = e.target.checked ? 899 : 0;
-          this.calculate();
-        });
-      }
-
-      if (amcToggle) {
-        amcToggle.addEventListener('change', (e) => {
-          this.amcPrice = e.target.checked ? 1499 : 0;
-          this.calculate();
-        });
-      }
-
-      if (seoToggle) {
-        seoToggle.addEventListener('change', (e) => {
-          this.seoPrice = e.target.checked ? 499 : 0;
-          this.calculate();
-        });
-      }
-
-      if (categorySelect) {
-        categorySelect.addEventListener('change', () => this.calculate());
-      }
-    }
-
-    calculate() {
-      const totalOneTime = this.basePrice + this.domainPrice + this.seoPrice;
-      const recurringAMC = this.amcPrice;
-
-      const totalEl = document.getElementById('calc-total-price');
-      const recurringEl = document.getElementById('calc-recurring-price');
-      const inquiriesEl = document.getElementById('calc-est-inquiries');
-      const ctaBtn = document.getElementById('calc-whatsapp-btn');
-      const catSelect = document.getElementById('calc-category-select');
-
-      const selectedCategory = catSelect ? catSelect.value : 'Business';
-
-      if (totalEl) {
-        totalEl.textContent = `₹${totalOneTime.toLocaleString('en-IN')}`;
-      }
-
-      if (recurringEl) {
-        recurringEl.textContent = recurringAMC > 0 ? `+ ₹${recurringAMC}/year (Optional AMC)` : '₹0 Monthly / Annual Hosting';
-      }
-
-      // Estimate inquiries based on category
-      let estInquiries = '30–60+ Calls & WhatsApp chats / month';
-      if (selectedCategory.includes('Clinic') || selectedCategory.includes('Healthcare')) {
-        estInquiries = '40–70+ Patient appointment requests / month';
-      } else if (selectedCategory.includes('Home Services') || selectedCategory.includes('Repair')) {
-        estInquiries = '50–90+ Urgent repair dispatch calls / month';
-      } else if (selectedCategory.includes('Events') || selectedCategory.includes('Decor')) {
-        estInquiries = '20–40+ High-value wedding booking inquiries / month';
-      }
-
-      if (inquiriesEl) inquiriesEl.textContent = estInquiries;
-
-      if (ctaBtn) {
-        const domainText = this.domainPrice > 0 ? 'Need .in/.com domain (+₹899)' : 'I already have a domain';
-        const amcText = this.amcPrice > 0 ? 'Include ₹1,499/year AMC' : 'No AMC';
-        const seoText = this.seoPrice > 0 ? 'Include Local SEO (+₹499)' : 'Standard SEO';
-
-        const summaryMsg = [
-          `Hi Krisha Tech! I used your 3D Website Cost Calculator for my *${selectedCategory}*:`,
-          `- Base 5-6 Page Website: ₹2,999`,
-          `- Domain: ${domainText}`,
-          `- Annual AMC: ${amcText}`,
-          `- Local SEO: ${seoText}`,
-          `- Total Estimated One-Time: ₹${totalOneTime.toLocaleString('en-IN')}`,
-          ``,
-          `Please connect with me on WhatsApp to discuss launching in ~7 days!`
-        ].join('\n');
-
-        ctaBtn.href = `https://wa.me/917083330914?text=${encodeURIComponent(summaryMsg)}`;
-      }
-    }
-  }
-
-  /* ==========================================================================
-     Holographic 4-Step Pipeline Interactivity
-     ========================================================================== */
-  function initPipelineSteps() {
-    const steps = document.querySelectorAll('.pipeline-step-card');
-    steps.forEach((step, index) => {
-      step.addEventListener('mouseenter', () => {
-        steps.forEach(s => s.classList.remove('active'));
-        step.classList.add('active');
-        const progressLine = document.getElementById('pipeline-progress-fill');
-        if (progressLine) {
-          progressLine.style.width = `${((index + 1) / steps.length) * 100}%`;
-        }
-      });
+  const tabs = Array.from(document.querySelectorAll('[data-category]'));
+  const panel = document.getElementById('category-panel');
+  const clean = (text) => text.replace(/^[^A-Za-z0-9₹]+/u, '');
+  function selectCategory(tab) {
+    const category = BUSINESS_CATEGORIES[tab.dataset.category];
+    if (!category || !panel) return;
+    tabs.forEach((other) => {
+      const active = other === tab;
+      other.classList.toggle('active', active);
+      other.setAttribute('aria-selected', String(active));
+      other.tabIndex = active ? 0 : -1;
     });
+    panel.setAttribute('aria-labelledby', tab.id);
+    document.getElementById('studio-cat-headline').textContent = category.headline;
+    document.getElementById('studio-cat-desc').textContent = category.description;
+    const fillList = (id, values) => {
+      const list = document.getElementById(id);
+      list.replaceChildren(...values.map((text) => {
+        const item = document.createElement('li');
+        item.textContent = clean(text);
+        return item;
+      }));
+    };
+    fillList('studio-cat-features', category.features);
+    fillList('studio-cat-pages', category.pages);
+    const cta = document.getElementById('studio-cat-cta');
+    cta.textContent = category.ctaText;
+    cta.href = `https://wa.me/917083330914?text=${encodeURIComponent(category.whatsappMsg)}`;
   }
-
-  /* ==========================================================================
-     Initialize on DOM Load
-     ========================================================================== */
-  document.addEventListener('DOMContentLoaded', () => {
-    if (document.getElementById('studio-mockup-frame')) {
-      new CategoryStudio();
-    }
-    if (document.getElementById('calc-total-price')) {
-      new ROICalculator();
-    }
-    initPipelineSteps();
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectCategory(tab));
+    tab.addEventListener('keydown', (event) => {
+      let next;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = tabs.length - 1;
+      if (next !== undefined) {
+        event.preventDefault();
+        selectCategory(tabs[next]);
+        tabs[next].focus();
+      }
+    });
   });
+  if (tabs.length) selectCategory(tabs[0]);
 
-  window.KrishaCategoryStudio = {
-    CategoryStudio,
-    ROICalculator
+  const domain = document.getElementById('calc-domain-toggle');
+  const care = document.getElementById('calc-amc-toggle');
+  const setup = document.getElementById('calc-seo-toggle');
+  if (!domain || !care || !setup) return;
+  const format = (value) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(value);
+  const calculate = () => {
+    const initial = 2999 + (domain.checked ? 899 : 0) + (setup.checked ? 499 : 0);
+    document.getElementById('calc-total-price').textContent = format(initial);
+    const recurring = care.checked ? 'Optional website care: ₹1,499/year.' : 'No annual care selected.';
+    document.getElementById('calc-recurring-price').textContent = recurring + ' Domain renewals are separate.';
+    const details = [
+      'Hi Krishatech, please confirm this website estimate:',
+      'Business website (5–6 pages): ₹2,999',
+      domain.checked ? 'Domain registration: indicative ₹899 first year, subject to availability' : 'I have my own domain',
+      setup.checked ? 'Google Business Profile setup guidance: ₹499' : '',
+      `Initial setup estimate: ${format(initial)}`,
+      recurring,
+      'Please confirm domain renewal costs, scope and next steps.'
+    ].filter(Boolean).join('\n');
+    document.getElementById('calc-whatsapp-btn').href = `https://wa.me/917083330914?text=${encodeURIComponent(details)}`;
   };
+  [domain, care, setup].forEach((input) => input.addEventListener('change', calculate));
+  calculate();
 })();

@@ -1,11 +1,11 @@
 {
-  "name": "Krisha Tech - High-Performance 3D Websites for Businesses",
+  "name": "Krishatech \u2014 Websites & Google Maps DRM",
   "short_name": "Krisha Tech",
-  "description": "High-performance 5–6 page 3D websites for modern businesses & brands at ₹2,999",
+  "description": "Business websites and local reputation management",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#10152d",
-  "theme_color": "#10152d",
+  "background_color": "#ffffff",
+  "theme_color": "#142e50",
   "icons": [
     {
       "src": "/assets/krisha-logo-256.png",
