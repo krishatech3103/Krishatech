@@ -3,29 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page Not Found | Krisha Tech</title>
-  <meta name="description" content="The page could not be found. Return to Krisha Tech for business websites and Google Maps DRM services.">
+  <title>Page not found | Krisha Tech</title>
+  <meta name="description" content="Return to Krisha Tech for websites and Google Maps management.">
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#091a30">
+  <meta name="theme-color" content="#100e2d">
   <link rel="icon" href="/assets/krisha-logo-128.png">
-  <link rel="stylesheet" href="/css/style.css?v=2">
-  <script type="speculationrules">{"prefetch":[{"urls":["/","/services.html","/drm/"],"eagerness":"immediate"}]}</script>
+  <link rel="apple-touch-icon" href="/assets/krisha-logo-256.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css?v=3">
+  <script type="speculationrules">
+    {"prefetch":[{"source":"document","where":{"href_matches":"/*"},"eagerness":"moderate"}]}
+  </script>
+  <script src="/js/main.js?v=3" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header class="site-header"><div class="container nav-wrapper"><a class="brand-logo" href="/" aria-label="Krisha Tech home"><picture><source type="image/webp" srcset="/assets/krisha-logo-96.webp"><img src="/assets/krisha-logo-128.png" width="42" height="42" decoding="async" fetchpriority="high" alt=""></picture><span><span class="brand-title">Krisha Tech</span><span class="brand-sub">Websites &amp; local business growth</span></span></a><nav aria-label="Primary navigation"><ul class="nav-menu" id="nav-menu"><li><a class="nav-link" href="/services.html">Services</a></li><li><a class="nav-link" href="/services/digital-reputation-management">Google Maps &amp; DRM</a></li><li><a class="nav-link nav-link-audit" href="/drm/"><span class="nav-audit-dot" aria-hidden="true"></span>Profile Audit</a></li><li><a class="nav-link" href="/portfolio.html">Portfolio</a></li><li><a class="nav-link" href="/about.html">About</a></li><li><a class="nav-link" href="/contact.html">Contact</a></li></ul></nav><div class="header-actions"><a class="btn btn-primary btn-small" href="tel:+917083330914" data-track="phone_click">Let’s talk</a><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="nav-menu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>
-  <main class="not-found" id="main-content">
-    <div class="container narrow">
-      <div class="not-found-code" aria-hidden="true">404</div>
-      <h1>This page could not be found</h1>
-      <p class="lead">The link may be outdated or moved. Return home, make your business profile audit, or view our website and DRM plans.</p>
-      <div class="btn-row" style="justify-content: center">
-        <a class="btn btn-primary" href="/">Return home</a>
-        <a class="btn btn-royal" href="/drm/">Make your business profile audit</a>
-        <a class="btn btn-outline" href="/services.html">View services</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap nav-wrapper">
+      <a class="brand" href="/" aria-label="Krisha Tech home"><img src="/assets/krisha-logo-96.webp" alt="" width="42" height="42">Krisha Tech</a>
+      <nav class="nav-menu" id="nav-menu" aria-label="Main menu">
+        <a href="/services.html">Websites</a>
+        <a href="/services/digital-reputation-management">Google Maps</a>
+        <a href="/portfolio.html">Our work</a>
+        <a href="/about.html">About</a>
+        <a class="mobile-only" href="/drm/">Free profile check</a>
+        <a class="mobile-only" href="/contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button light" href="https://wa.me/917083330914?text=Hi%20Krisha%20Tech%2C%20I%20would%20like%20to%20discuss%20my%20business." target="_blank" rel="noopener" data-track="whatsapp_click"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chat"></use></svg>WhatsApp</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu"><span></span></button>
       </div>
     </div>
+  </header>
+
+  <main id="main-content">
+    <section class="night page-intro">
+      <div class="lights" aria-hidden="true">
+        <span class="orb cool"></span><span class="orb warm"></span>
+      </div>
+      <div class="wrap narrow">
+        <h1>Page not found</h1>
+        <p>This link may have changed.</p>
+        <div class="actions"><a class="button light" href="/">Go home</a><a class="text-link" href="/drm/">Free profile check</a></div>
+      </div>
+    </section>
   </main>
-  <script src="/js/main.js?v=2" defer></script>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <div>
+          <a class="brand" href="/" aria-label="Krisha Tech home"><img src="/assets/krisha-logo-96.webp" alt="" width="42" height="42">Krisha Tech</a>
+          <a href="mailto:Krishatech3103@gmail.com">Krishatech3103@gmail.com</a>
+          <a href="tel:+917083330914" data-track="phone_click">+91 70833 30914</a>
+        </div>
+        <nav aria-label="Services">
+          <a href="/services.html">Business websites</a>
+          <a href="/services/digital-reputation-management">Google Maps management</a>
+          <a href="/drm/">Free profile check</a>
+        </nav>
+        <nav aria-label="Company">
+          <a href="/portfolio.html">Our work</a>
+          <a href="/about.html">About Krisha Tech</a>
+          <a href="/contact.html">Contact us</a>
+        </nav>
+      </div>
+      <p>Krisha Tech is an independent service provider. Google Business Profile is free. Our fees cover our work. <a class="text-link" href="https://support.google.com/business/answer/7163406">Google’s guide to working with a third party</a></p>
+      <div class="footer-bottom">
+        <span>© 2026 Krisha Tech</span>
+        <a href="/privacy-policy.html">Privacy policy</a>
+        <a href="/terms-of-service.html">Terms of service</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

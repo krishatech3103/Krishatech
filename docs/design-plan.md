@@ -1,15 +1,30 @@
-# Krisha Tech Website & Business Profile Health Audit — Design Plan
+# Krisha Tech website
 
-Applied guidance: `SKILL.md` (`frontend-design`) and Modern Web Guidance.
+## Design direction
 
-## Token System & Architecture
+Use the colours in the Krisha Tech mark and the two glass references. Midnight (#100E2D), iris (#6039D6), ice blue (#57D8FF) and coral (#FF735B) light the two service panels. Paper (#F8F8FD) and ink (#171631) keep pricing, forms and reports easy to read.
 
-- **Brand Identity**: **Krisha Tech** (two words, no trailing period) and **Krisha Tech DRM**.
-- **Optical Crystal Glassmorphism**:
-  - Single composited `backdrop-filter` placed strictly on `.site-header::before` (preventing `.site-header` from creating a fixed-position containing block that clips mobile navigation drawers) and on `<dialog>::backdrop`.
-  - Cards and panels use zero-lag optical glass gradients (`linear-gradient(160deg, rgba(255,255,255,0.96), rgba(255,255,255,0.82), rgba(242,248,255,0.92))`), specular `1.5px` inner white top highlights, and crisp keyline elevation shadows over soft radial light pools — eliminating GPU scroll stutter from stacked `backdrop-filter` layers and `background-attachment: fixed`.
-- **Instant Navigation & Smooth Scrolling**:
-  - In-memory page router in `js/main.js` pre-warms all core navigation pages during browser idle time and on `pointerenter`/`touchstart`, swapping `<main>` instantaneously (`0ms` white-flash-free switching) with full browser history (`pushState`/`popstate`) and progressive fallback.
-  - Speculation Rules with `"eagerness": "immediate"` prefetching for primary routes.
-- **Business Profile Health Audit (`/drm/`)**:
-  - Clean single-card audit form with `Business category`, `Official website on Maps`, `Reviews replied (Yes/No)`, and `Photos updated (Yes/No)` dropdowns, hardcoded `Business Profile Health Check` report subtitle, and two focused actions: **View** (displays the exact rendered 2x Retina PNG inside a `<dialog>` modal) and **Download** (downloads the high-resolution PNG branded with **Krisha Tech DRM**).
+Use locally hosted DM Sans for the website, with system fallbacks for Indic scripts. Use sentence case and a medium weight for headings. Keep the existing system type and layout in the exported report.
+
+## Page structure
+
+Centre the opening line on the home page. Align the two equally prominent offers to the left inside the glass, and stack them on narrow screens.
+
+    Krisha Tech    Websites   Google Maps   Our work   About    WhatsApp
+                        What Krisha Tech does
+    [ Website package and price ]    [ Maps management and price ]
+                             Free profile check
+    Client website                          Three labelled demos
+    About Krisha Tech                       Chat or call Sandeep
+
+    Websites      Package, examples by business type and optional costs
+    Google Maps   Profile check, plans per location and owner permissions
+    Our work      RP Electrical Services, then solar, CCTV and events demos
+
+Keep frosted glass for the service choice. Leave the screenshots, prices and form fields unobscured. Avoid automatic motion. Let owners reach each offer without opening a menu on mobile.
+
+## Profile check
+
+Use only information the visitor supplies. Make missing values explicit and let the visitor correct them. Use one set of findings for readable text, the preview and the downloaded image. Keep the four points, pricing, contact strip and high-resolution PNG. No account connection or live Google lookup is involved.
+
+Krisha Tech is an independent provider. Distinguish payment for management from Google's free Business Profile. Link to Google's [notice for business owners](https://support.google.com/business/answer/7163406) and follow the [third-party guidance](https://support.google.com/business/answer/7353941).

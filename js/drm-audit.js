@@ -1,270 +1,87 @@
-/* Krisha Tech DRM — Business Profile Health Audit & Exact PNG Viewer / Exporter
-   Zero external dependencies. Renders deterministic 2x Retina PNG for both View and Download. */
-(function () {
+/* A local self-check. The text view, preview and 2× PNG share the same findings. */
+(() => {
   'use strict';
 
-  const CATEGORIES = {
-    lodge: {
-      noun: 'lodge',
-      audience: 'pilgrims and travelers',
-      searchVerb: 'visiting',
-      filterTarget: '4.0+ star stays',
-      guestNoun: 'guests',
-      checkoutVerb: 'check out',
-      websiteAssets: 'room options, photos, and direct call button'
-    },
-    resort: {
-      noun: 'resort',
-      audience: 'families and weekend travelers',
-      searchVerb: 'visiting',
-      filterTarget: '4.0+ star stays',
-      guestNoun: 'guests',
-      checkoutVerb: 'check out',
-      websiteAssets: 'stay packages, property photos, and direct booking inquiry button'
-    },
-    clinic: {
-      noun: 'clinic',
-      audience: 'patients and families',
-      searchVerb: 'in',
-      filterTarget: '4.0+ star clinics',
-      guestNoun: 'patients',
-      checkoutVerb: 'finish their consultation',
-      websiteAssets: 'doctor profiles, OPD timings, and appointment call button'
-    },
-    restaurant: {
-      noun: 'restaurant',
-      audience: 'diners and families',
-      searchVerb: 'in',
-      filterTarget: '4.0+ star dining spots',
-      guestNoun: 'diners',
-      checkoutVerb: 'finish dining',
-      websiteAssets: 'full menu, ambiance photos, and table inquiry button'
-    },
-    retail: {
-      noun: 'store',
-      audience: 'local shoppers',
-      searchVerb: 'in',
-      filterTarget: '4.0+ star stores',
-      guestNoun: 'customers',
-      checkoutVerb: 'complete their purchase',
-      websiteAssets: 'product collections, store timings, and WhatsApp inquiry button'
-    },
-    salon: {
-      noun: 'salon',
-      audience: 'local clients',
-      searchVerb: 'in',
-      filterTarget: '4.0+ star salons',
-      guestNoun: 'clients',
-      checkoutVerb: 'finish their appointment',
-      websiteAssets: 'service menu, work gallery, and appointment booking button'
-    },
-    coaching: {
-      noun: 'institute',
-      audience: 'students and parents',
-      searchVerb: 'in',
-      filterTarget: '4.0+ star academies',
-      guestNoun: 'students and parents',
-      checkoutVerb: 'attend a batch or demo',
-      websiteAssets: 'courses, batch timings, results, and admission inquiry button'
-    },
-    service: {
-      noun: 'business',
-      audience: 'homeowners and commercial buyers',
-      searchVerb: 'in',
-      filterTarget: '4.0+ star service providers',
-      guestNoun: 'clients',
-      checkoutVerb: 'complete a service job',
-      websiteAssets: 'service packages, installation photos, and one-tap call button'
-    },
-    auto: {
-      noun: 'workshop',
-      audience: 'vehicle owners',
-      searchVerb: 'in',
-      filterTarget: '4.0+ star garages',
-      guestNoun: 'customers',
-      checkoutVerb: 'pick up their vehicle',
-      websiteAssets: 'service packages, workshop photos, and pickup booking button'
-    },
-    general: {
-      noun: 'business',
-      audience: 'local customers',
-      searchVerb: 'in',
-      filterTarget: '4.0+ star businesses',
-      guestNoun: 'customers',
-      checkoutVerb: 'visit your counter',
-      websiteAssets: 'services, photos, timings, and direct WhatsApp call button'
-    }
+  const byId = id => document.getElementById(id);
+  const business = byId('audit-biz-name');
+  const area = byId('audit-location');
+  const rating = byId('audit-rating');
+  const reviews = byId('audit-reviews');
+  const replied = byId('audit-replied');
+  const photos = byId('audit-photos');
+  const website = byId('audit-website');
+
+  const websiteTips = {
+    'Listed': ['Website linked', 'Check that your contact details and timings match on your website and Google Maps.'],
+    'Not listed': ['No website listed', 'If you have a website, add its link so people can see what you offer.'],
+    'Broken link': ['Update your website link', 'Replace the old link and open it on your phone to check it works.'],
+    'Social link': ['Social media link only', 'If you have a website, add its address in the website field.'],
+    'Not sure': ['Check your website link', 'Open your profile on Google Maps and tap Website to check the link.']
+  };
+  const replyTips = {
+    'Yes': ['You reply to reviews', 'Keep replies personal and helpful. Take private matters offline.'],
+    'Sometimes': ['Review replies', 'Check recent reviews for questions or concerns that still need a reply.'],
+    'No': ['Start replying to reviews', 'Thank customers for feedback and respond politely to concerns.'],
+    'Not sure': ['Check recent replies', 'Open your reviews and look for customer questions that need an answer.']
+  };
+  const photoTips = {
+    'Yes': ['Photos are up to date', 'Add new photos when your premises, products or services change.'],
+    'No': ['Refresh your photos', 'Add clear, recent photos that show customers what to expect.'],
+    'Not sure': ['Check your photos', 'Look at the photos on your profile. Update any that no longer reflect your business.']
   };
 
-  const BRAND_NAME = 'Krisha Tech DRM';
-  const BRAND_PHONE = '7083330914';
-  const DEFAULT_REPORT_LABEL = 'Business Profile Health Check';
-
-  function extractCity(locationStr) {
-    const clean = (locationStr || '').trim();
-    if (!clean) return 'your area';
-    const parts = clean.split(',').map((s) => s.trim()).filter(Boolean);
-    return parts.length > 1 ? parts[parts.length - 1] : parts[0];
-  }
-
-  function parseRating(val) {
-    const num = parseFloat(val);
-    if (Number.isNaN(num)) return 3.8;
-    return Math.min(5, Math.max(1, Math.round(num * 10) / 10));
-  }
-
-  function getRatingMeta(ratingNum) {
-    if (ratingNum < 4.0) {
-      const gap = Math.max(0.1, Math.round((4.0 - ratingNum) * 10) / 10).toFixed(1);
-      return { formatted: ratingNum.toFixed(1), note: '(Below 4.0)', state: 'warn', gap };
-    }
-    if (ratingNum < 4.5) {
-      const gap = Math.max(0.1, Math.round((4.5 - ratingNum) * 10) / 10).toFixed(1);
-      return { formatted: ratingNum.toFixed(1), note: '(Below 4.5)', state: 'warn', gap };
-    }
-    return { formatted: ratingNum.toFixed(1), note: '(Strong 4.5+)', state: 'good', gap: '0.0' };
-  }
-
   function buildAuditReportData() {
-    const el = (id) => document.getElementById(id);
-    const bizName = el('audit-biz-name').value.trim();
-    const location = el('audit-location').value.trim();
-    const catKey = el('audit-category').value || 'lodge';
-    const p = CATEGORIES[catKey] || CATEGORIES.lodge;
-    const ratingNum = parseRating(el('audit-rating').value);
-    const rMeta = getRatingMeta(ratingNum);
-    const reviewsRaw = el('audit-reviews').value.trim() || '0';
-    const reviewsText = /review/i.test(reviewsRaw) ? reviewsRaw : `${reviewsRaw} Reviews`;
-    const webStatus = el('audit-website').value || 'Not Listed';
-    const reviewsReplied = el('audit-replied').value || 'No';
-    const photosUpdated = el('audit-photos').value || 'No';
-    const city = extractCity(location);
-
-    // Point 1: Rating
-    let issue1;
-    if (ratingNum < 4.0) {
-      issue1 = {
-        icon: 'star',
-        theme: 'amber',
-        title: `1. Rating Stuck at ${rMeta.formatted} Star (${rMeta.gap} Short of 4.0)`,
-        desc: `Most ${p.audience} ${p.searchVerb} ${city} filter Google Maps for ${p.filterTarget}. Crossing 4.0 immediately puts your ${p.noun} back in front of new ${p.guestNoun}.`
-      };
-    } else if (ratingNum < 4.5) {
-      issue1 = {
-        icon: 'star',
-        theme: 'amber',
-        title: `1. Rating at ${rMeta.formatted} Star (${rMeta.gap} Short of 4.5 Top Tier)`,
-        desc: `Many ${p.audience} ${p.searchVerb} ${city} compare top-rated listings first. Moving past 4.5 helps your ${p.noun} stand out clearly against nearby competitors.`
-      };
+    const count = reviews.valueAsNumber;
+    const hasRating = count > 0 && rating.value !== '';
+    const score = hasRating ? rating.valueAsNumber.toFixed(1) : '';
+    const ratingVal = hasRating ? score + ' ★' : count === 0 ? 'No rating yet' : 'Not entered';
+    const reviewsText = count.toLocaleString('en-IN') + (count === 1 ? ' review' : ' reviews');
+    let scoreTip;
+    if (count === 0) {
+      scoreTip = ['No reviews yet', 'Invite customers to share honest feedback using your review link or QR code.'];
+    } else if (!hasRating) {
+      scoreTip = ['Rating not entered', 'You can find your current rating next to your business name on Google Maps.'];
+    } else if (rating.valueAsNumber < 4) {
+      scoreTip = ['Your rating is ' + score + ' out of 5', 'Read the latest feedback and choose one thing to improve.'];
     } else {
-      issue1 = {
-        icon: 'star',
-        theme: 'blue',
-        title: `1. Protect & Grow Your ${rMeta.formatted} Star Reputation`,
-        desc: `Consistent fresh reviews keep your ${p.noun} trusted by ${p.audience} ${p.searchVerb} ${city} so newer listings do not overtake your local visibility.`
-      };
+      scoreTip = ['Your rating is ' + score + ' out of 5', 'Check what customers value and where they suggest improvements.'];
     }
-
-    // Point 2: Reviews Replied (Yes / No)
-    const issue2 = reviewsReplied === 'No'
-      ? {
-          icon: 'chat',
-          theme: 'amber',
-          title: '2. Unreplied Customer Reviews',
-          desc: 'When new visitors see unanswered reviews, it looks like management does not care. Polite owner replies build instant trust and show active service.'
-        }
-      : {
-          icon: 'chat',
-          theme: 'blue',
-          title: '2. Keep Review Replies Consistent & Timely',
-          desc: 'Your profile has owner replies active. Maintaining prompt, thoughtful responses on every new and recent review strengthens customer trust even further.'
-        };
-
-    // Point 3: Photos Updated (Yes / No) + Counter Review QR
-    const issue3 = photosUpdated === 'No'
-      ? {
-          icon: 'qr',
-          theme: 'amber',
-          title: '3. Outdated Profile Photos & Missing Counter Review QR',
-          desc: `Old or missing photos reduce walk-in confidence, and happy ${p.guestNoun} ${p.checkoutVerb} without rating you. Updated photos plus a desk QR code capture 5-star reviews in 10 seconds.`
-        }
-      : {
-          icon: 'qr',
-          theme: 'blue',
-          title: '3. Add a Counter Review QR for Daily Feedback',
-          desc: `Your photos are updated, yet many happy ${p.guestNoun} still ${p.checkoutVerb} without posting a rating. A simple desk QR code lets satisfied visitors leave a review in 10 seconds.`
-        };
-
-    // Point 4: Official Website
-    let issue4;
-    if (webStatus === 'Listed') {
-      issue4 = {
-        icon: 'globe',
-        theme: 'blue',
-        title: '4. Sync Website Enquiries With Google Maps Updates',
-        desc: `Keeping timings, seasonal offers, and one-tap WhatsApp actions synced across your website and Google Maps turns more searches into direct customer visits.`
-      };
-    } else if (webStatus === 'Outdated Link') {
-      issue4 = {
-        icon: 'globe',
-        theme: 'amber',
-        title: '4. Outdated or Slow Website Link on Google Maps',
-        desc: `Replacing a slow or broken link with a fast mobile website showing your ${p.websiteAssets} converts more Google searches into direct customer visits.`
-      };
-    } else if (webStatus === 'Social Page Only') {
-      issue4 = {
-        icon: 'globe',
-        theme: 'amber',
-        title: '4. No Dedicated Official Website on Google Maps',
-        desc: `Social pages hide key details behind logins. An official website with your ${p.websiteAssets} converts more Google searches into real customer visits.`
-      };
-    } else {
-      issue4 = {
-        icon: 'globe',
-        theme: 'blue',
-        title: '4. No Official Website on Google Maps',
-        desc: `Adding an official website with your ${p.websiteAssets} converts more Google searches into real customer visits.`
-      };
+    const replyTip = count === 0
+      ? ['When your first review arrives', 'Reply to any questions and thank the customer for their feedback.']
+      : replyTips[replied.value];
+    function point(icon, [title, desc], needsAttention) {
+      return { icon, title, desc, theme: needsAttention ? 'amber' : 'blue' };
     }
-
-    const gapCount =
-      (ratingNum < 4.5 ? 1 : 0) +
-      (reviewsReplied === 'No' ? 1 : 0) +
-      (photosUpdated === 'No' ? 1 : 0) +
-      (webStatus !== 'Listed' ? 1 : 0);
-
-    const issuesHeading = gapCount >= 3
-      ? '4 Issues Affecting Your Local Customers'
-      : '4 Key Findings From Your Business Profile Check';
-
-    const ctaTitle = ratingNum < 4.0
-      ? 'Want to push your rating past 4.0 Stars?'
-      : (ratingNum < 4.5 ? 'Want to push your rating past 4.5 Stars?' : 'Want hands-free Google Maps & review care?');
-
     return {
-      bizName,
-      subtitle: `${location} • ${DEFAULT_REPORT_LABEL}`,
-      ratingVal: `${rMeta.formatted} ★`,
-      ratingNote: rMeta.note,
-      ratingState: rMeta.state,
+      bizName: business.value.trim(),
+      subtitle: area.value.trim() + ' • Business Profile Health Check',
+      ratingVal,
+      ratingNote: hasRating ? '(out of 5)' : '',
+      ratingState: !hasRating ? 'neutral' : rating.valueAsNumber < 4 ? 'warn' : 'good',
       reviewsText,
-      website: webStatus,
-      websiteState: webStatus === 'Listed' ? 'good' : 'warn',
-      issuesHeading,
-      issues: [issue1, issue2, issue3, issue4],
-      fixTitle: `How ${BRAND_NAME} Fixes Everything (Zero Daily Effort for You)`,
-      fixDesc: 'We manage your review replies (all new + last 60 days), provide a printable Counter Review QR, update photos/timings, and send a monthly WhatsApp feedback report.',
-      plans: [
-        { term: '1 Month (30 Days)', price: 'Rs. 599 / month', desc: 'GBP Management, Review Reply', featured: false },
-        { term: '6 Months (Save Money)', price: 'Rs. 3,299 / 6 months', desc: 'Same Benefits • Saves Money', featured: false },
-        { term: '1 Year (Best Value)', price: 'Rs. 6,999 / year', desc: 'Same + Free Website', featured: true }
+      website: website.value,
+      websiteState: website.value === 'Listed' ? 'good' : website.value === 'Not sure' ? 'neutral' : 'warn',
+      issuesHeading: 'Suggestions based on your answers',
+      issues: [
+        point('star', scoreTip, hasRating && rating.valueAsNumber < 4),
+        point('chat', replyTip, count > 0 && ['No', 'Sometimes'].includes(replied.value)),
+        point('qr', photoTips[photos.value], photos.value === 'No'),
+        point('globe', websiteTips[website.value], ['Broken link', 'Not listed'].includes(website.value))
       ],
-      ctaTitle,
-      ctaSub: 'Reply “YES” on WhatsApp to start your Rs. 599 trial.',
-      brandName: BRAND_NAME,
-      phone: BRAND_PHONE
+      fixTitle: 'How Krisha Tech can help',
+      fixDesc: 'Google Business Profile is free. Our management fee covers review replies, a QR code for honest feedback and a monthly WhatsApp report. Prices are per location.',
+      plans: [
+        { term: '1 Month (30 Days)', price: 'Rs. 599 / month', desc: 'Review replies, QR code and monthly report' },
+        { term: '6 Months (Save Money)', price: 'Rs. 3,299 / 6 months', desc: 'Also includes photo, timing and offer updates' },
+        { term: '1 Year (Best Value)', price: 'Rs. 6,999 / year', desc: 'Also includes a website and an available .com domain', featured: true }
+      ],
+      ctaTitle: 'Need help with your profile?',
+      ctaSub: 'Call or WhatsApp us to discuss your options.',
+      brandName: 'Krisha Tech DRM',
+      phone: '7083330914'
     };
   }
+
 
   function roundRectPath(ctx, x, y, w, h, r) {
     const radius = Math.min(r, w / 2, h / 2);
@@ -369,9 +186,9 @@
     const bizLines = wrapLines(scratch, s.bizName, INNER_W);
 
     const issueTextW = INNER_W - 82;
-    const measuredIssues = s.issues.map((iss) => {
+    const measuredIssues = s.issues.map((iss, idx) => {
       scratch.font = `700 15.2px ${FONT}`;
-      const tLines = wrapLines(scratch, iss.title, issueTextW);
+      const tLines = wrapLines(scratch, (idx + 1) + '. ' + iss.title, issueTextW);
       scratch.font = `400 13.6px ${FONT}`;
       const dLines = wrapLines(scratch, iss.desc, issueTextW);
       const cardH = Math.max(76, 15 + tLines.length * 20 + 4 + dLines.length * 19 + 15);
@@ -441,14 +258,14 @@
     ctx.font = `800 26.5px ${FONT}`;
     ctx.fillStyle = '#0f172a';
     bizLines.forEach((line) => {
-      ctx.fillText(line, PAD_X, y);
+      ctx.fillText(line, PAD_X, y, INNER_W);
       y += 33;
     });
 
     y += 4;
     ctx.font = `400 14.2px ${FONT}`;
     ctx.fillStyle = '#5b6b7f';
-    ctx.fillText(s.subtitle, PAD_X, y);
+    ctx.fillText(s.subtitle, PAD_X, y, INNER_W);
     y += 40;
 
     // 3. Summary Metric Cards
@@ -485,7 +302,7 @@
       const valColor = m.state === 'warn' ? '#c96a08' : (m.state === 'good' ? '#088060' : '#0f172a');
       ctx.font = `800 21px ${FONT}`;
       ctx.fillStyle = valColor;
-      ctx.fillText(m.primary, mx + 17, y + 44);
+      ctx.fillText(m.primary, mx + 17, y + 44, metricW - 34);
 
       if (m.secondary) {
         const pWidth = ctx.measureText(m.primary).width;
@@ -638,116 +455,143 @@
     return canvas;
   }
 
-  function slugify(str) {
-    return String(str || 'business-profile')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '')
-      .slice(0, 48) || 'business-profile';
+  const form = byId('audit-form');
+  const results = byId('audit-results');
+  const status = byId('audit-status');
+  const modal = byId('audit-preview-modal');
+  const preview = byId('audit-rendered-png');
+  const share = byId('share-report');
+  const download = byId('audit-download-btn');
+  const showPreview = byId('show-preview');
+  let file;
+  let imageUrl;
+  let generation = 0;
+
+  // Keep any previously typed values available if the count was changed by mistake.
+  function syncReviewFields() {
+    const empty = reviews.valueAsNumber === 0;
+    rating.disabled = replied.disabled = empty;
+    byId('rating-hint').textContent = empty ? 'No reviews yet. Skip the rating and replies.' : 'Leave blank if there’s no rating.';
+  }
+  reviews.addEventListener('input', syncReviewFields);
+  window.addEventListener('pageshow', syncReviewFields);
+  syncReviewFields();
+
+  for (const field of [business, area]) {
+    field.addEventListener('input', () => field.setCustomValidity(''));
   }
 
-  const boundInputs = new WeakSet();
+  function resetExport() {
+    generation++;
+    if (imageUrl) URL.revokeObjectURL(imageUrl);
+    preview.removeAttribute('src');
+    imageUrl = file = null;
+    share.hidden = true;
+    download.disabled = showPreview.disabled = true;
+    status.textContent = '';
+    status.classList.remove('error');
+  }
 
-  function initKrishaDrmAudit() {
-    const bizInput = document.getElementById('audit-biz-name');
-    if (!bizInput || boundInputs.has(bizInput)) return;
-    boundInputs.add(bizInput);
+  function renderSummary(report) {
+    byId('result-name').textContent = report.bizName;
+    byId('result-summary').textContent = [
+      area.value.trim(), byId('audit-category').value, report.reviewsText,
+      report.ratingNote ? report.ratingVal : ''
+    ].filter(Boolean).join(' · ');
+    byId('findings').replaceChildren(...report.issues.map(issue => {
+      const item = document.createElement('li');
+      const title = document.createElement('h3');
+      const info = document.createElement('p');
+      title.textContent = issue.title;
+      info.textContent = issue.desc;
+      item.append(title, info);
+      return item;
+    }));
+    form.hidden = true;
+    results.hidden = false;
+    byId('result-name').focus({ preventScroll: true });
+    results.scrollIntoView({ block: 'start' });
+  }
 
-    const locInput = document.getElementById('audit-location');
-    const viewBtn = document.getElementById('audit-view-btn');
-    const downloadBtn = document.getElementById('audit-download-btn');
-    const statusEl = document.getElementById('audit-status');
-    const modal = document.getElementById('audit-preview-modal');
-    const modalImg = document.getElementById('audit-rendered-png');
-    const modalClose = document.getElementById('audit-modal-close');
-
-    let activeObjectUrl = null;
-
-    const setStatus = (msg, isError = false) => {
-      if (!statusEl) return;
-      statusEl.textContent = msg;
-      statusEl.classList.toggle('error', isError);
-    };
-
-    const validateInputs = () => {
-      if (!bizInput.value.trim()) {
-        setStatus('Please enter your business name to check your profile health.', true);
-        bizInput.focus();
-        return false;
-      }
-      if (!locInput.value.trim()) {
-        setStatus('Please enter your area and city (e.g. Mahadwar Rd, Kolhapur).', true);
-        locInput.focus();
-        return false;
-      }
-      setStatus('');
-      return true;
-    };
-
-    viewBtn.addEventListener('click', () => {
-      if (!validateInputs()) return;
-      const reportData = buildAuditReportData();
-      const canvas = renderReportCanvas(reportData);
-      if (canvas.toBlob) {
-        canvas.toBlob((blob) => {
-          if (!blob) return;
-          if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl);
-          activeObjectUrl = URL.createObjectURL(blob);
-          modalImg.src = activeObjectUrl;
-          if (modal && typeof modal.showModal === 'function') modal.showModal();
-          else modal.setAttribute('open', '');
-        }, 'image/png');
-      } else {
-        modalImg.src = canvas.toDataURL('image/png');
-        if (modal && typeof modal.showModal === 'function') modal.showModal();
-        else modal.setAttribute('open', '');
-      }
-    });
-
-    downloadBtn.addEventListener('click', () => {
-      if (!validateInputs()) return;
-      const reportData = buildAuditReportData();
-      const canvas = renderReportCanvas(reportData);
-      const filename = `${slugify(reportData.bizName)}-profile-audit.png`;
-
-      if (canvas.toBlob) {
-        canvas.toBlob((blob) => {
-          if (!blob) return;
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.href = url;
-          link.download = filename;
-          document.body.appendChild(link);
-          link.click();
-          link.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 1500);
-          setStatus(`Downloaded ${filename}`);
-        }, 'image/png');
-      } else {
-        const link = document.createElement('a');
-        link.href = canvas.toDataURL('image/png');
-        link.download = filename;
-        link.click();
-        setStatus(`Downloaded ${filename}`);
-      }
-    });
-
-    if (modal && modalClose) {
-      const closeModal = () => {
-        if (typeof modal.close === 'function' && modal.open) modal.close();
-        else modal.removeAttribute('open');
-      };
-      modalClose.addEventListener('click', closeModal);
-      modal.addEventListener('click', (event) => {
-        if (event.target === modal) closeModal();
-      });
+  // Prepare one image for all actions. Ignore late encodes after Edit or Reset.
+  async function prepareExport(report) {
+    const current = generation;
+    try {
+      const canvas = renderReportCanvas(report);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      if (generation !== current) return;
+      if (!blob) throw new Error('Image unavailable');
+      const slug = report.bizName.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 54);
+      file = new File([blob], (slug || 'business') + '-profile-audit.png', { type: 'image/png' });
+      imageUrl = URL.createObjectURL(file);
+      preview.src = imageUrl;
+      download.disabled = showPreview.disabled = false;
+      share.hidden = !(navigator.share && navigator.canShare?.({ files: [file] }));
+    } catch {
+      status.classList.add('error');
+      status.textContent = 'We could not create the image. Edit your answers and try again.';
     }
   }
 
-  window.initKrishaDrmAudit = initKrishaDrmAudit;
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initKrishaDrmAudit);
-  } else {
-    initKrishaDrmAudit();
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    for (const field of [business, area]) {
+      if (!field.value.trim()) {
+        field.setCustomValidity(field === business ? 'Enter your business name.' : 'Enter your area and city.');
+        field.reportValidity();
+        return;
+      }
+    }
+    resetExport();
+    const report = buildAuditReportData();
+    renderSummary(report);
+    prepareExport(report);
+  });
+
+  function returnToForm(clear) {
+    resetExport();
+    if (clear) form.reset();
+    syncReviewFields();
+    results.hidden = true;
+    form.hidden = false;
+    form.scrollIntoView({ block: 'start' });
+    business.focus({ preventScroll: true });
   }
+  byId('edit-audit').addEventListener('click', () => returnToForm(false));
+  byId('reset-audit').addEventListener('click', () => returnToForm(true));
+
+  function downloadReport() {
+    if (!imageUrl) return;
+    const link = document.createElement('a');
+    link.href = imageUrl;
+    link.download = file.name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    status.textContent = 'Download requested. Look for ' + file.name + ' in your downloads.';
+  }
+  download.addEventListener('click', downloadReport);
+  byId('save-preview').addEventListener('click', downloadReport);
+  const zoom = byId('zoom-report');
+  function setZoom(enlarged) {
+    preview.classList.toggle('enlarged', enlarged);
+    zoom.textContent = enlarged ? 'Fit to screen' : 'Zoom in';
+    preview.parentElement.scrollTo(0, 0);
+  }
+  zoom.addEventListener('click', () => setZoom(!preview.classList.contains('enlarged')));
+  showPreview.addEventListener('click', () => {
+    modal.showModal();
+    setZoom(false);
+  });
+  byId('audit-modal-close').addEventListener('click', () => modal.close());
+  modal.addEventListener('click', event => {
+    if (event.target === modal) modal.close();
+  });
+  share.addEventListener('click', async () => {
+    try {
+      await navigator.share({ files: [file], title: 'Business profile check' });
+    } catch (error) {
+      if (error.name !== 'AbortError') status.textContent = 'Download the report to share it as an image.';
+    }
+  });
 })();

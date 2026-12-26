@@ -1,11 +1,11 @@
 {
-  "name": "Krisha Tech \u2014 Websites & Google Maps DRM",
+  "name": "Krisha Tech — Websites and Google Maps management",
   "short_name": "Krisha Tech",
-  "description": "Business websites and Google Maps digital reputation management",
+  "description": "Business websites and Google Business Profile management",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#edf3f9",
-  "theme_color": "#091a30",
+  "background_color": "#f8f8fd",
+  "theme_color": "#100e2d",
   "icons": [
     {
       "src": "/assets/krisha-logo-256.png",
