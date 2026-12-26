@@ -1,5 +1,37 @@
-/* Shared, dependency-free enhancement. Core service content is rendered in HTML. */
+/* Shared, zero-dependency interactions & instant page-navigation prefetcher. */
 document.addEventListener('DOMContentLoaded', () => {
+  // 1. Instant Next-Page Prefetcher (fallback for browsers without Speculation Rules)
+  const supportsSpeculation = HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules');
+  const saveData = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
+  if (!supportsSpeculation && !saveData) {
+    const prefetched = new Set();
+    const prefetchLink = (anchor) => {
+      if (!anchor || !anchor.href) return;
+      let url;
+      try { url = new URL(anchor.href, window.location.origin); } catch (_) { return; }
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname) return;
+      const key = url.pathname;
+      if (prefetched.has(key)) return;
+      prefetched.add(key);
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.href = key;
+      link.as = 'document';
+      document.head.appendChild(link);
+    };
+    document.addEventListener('pointerenter', (e) => {
+      if (e.target && e.target.closest) prefetchLink(e.target.closest('a[href]'));
+    }, { capture: true, passive: true });
+    document.addEventListener('touchstart', (e) => {
+      if (e.target && e.target.closest) prefetchLink(e.target.closest('a[href]'));
+    }, { passive: true });
+    document.addEventListener('focusin', (e) => {
+      if (e.target && e.target.closest) prefetchLink(e.target.closest('a[href]'));
+    }, { passive: true });
+  }
+
+  // 2. Accessible Mobile Navigation Drawer
   const menuButton = document.getElementById('menu-toggle');
   const navMenu = document.getElementById('nav-menu');
   const setMenu = (open, restoreFocus = false) => {
@@ -32,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
     else desktop.addListener(resetMenu);
   }
 
-  // Retained portfolio filtering uses native hidden semantics.
+  // 3. Portfolio Filtering
   const filters = document.querySelectorAll('.filter-btn[data-filter]');
   const items = document.querySelectorAll('.portfolio-item[data-type]');
   filters.forEach((button) => button.addEventListener('click', () => {
@@ -49,6 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (empty) empty.classList.toggle('visible', count === 0);
   }));
 
+  // 4. Lightweight Event Tracking
   const track = (name, details) => {
     if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: name, ...details });
     window.dispatchEvent(new CustomEvent('krisha:track', { detail: { event: name, ...details } }));
@@ -59,6 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
   }));
 
+  // 5. WhatsApp Enquiry Preparation Form
   const form = document.getElementById('krisha-contact-form');
   const service = document.getElementById('form-service');
   if (form && service) {
@@ -72,27 +106,36 @@ document.addEventListener('DOMContentLoaded', () => {
       service.value = params.get('intent') === 'demo'
         ? 'DRM Demo / Free Google Maps Check'
         : planValues[params.get('plan')] || planValues.monthly;
-    } else if (params.get('service') === 'care') service.value = 'Annual Website Care (₹1,499/year)';
+    } else if (params.get('service') === 'care') {
+      service.value = 'Annual Website Care (₹1,499/year)';
+    }
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const status = document.getElementById('form-status');
       if (!form.checkValidity()) {
         form.reportValidity();
-        if (status) { status.textContent = 'Please complete the required fields before continuing.'; status.classList.add('error'); }
+        if (status) {
+          status.textContent = 'Please fill in your name, phone number, and business type to continue.';
+          status.classList.add('error');
+        }
         return;
+      }
+      if (status) {
+        status.textContent = '';
+        status.classList.remove('error');
       }
       const value = (id) => { const field = document.getElementById(id); return field ? field.value.trim() : ''; };
       const message = [
         `Hi Krishatech, I’m interested in ${service.value}.`, '',
-        `Service: ${service.value}`, `Name: ${value('form-name')}`,
+        `Service: ${service.value}`,
+        `Name: ${value('form-name')}`,
         `Business: ${value('form-business') || 'Not provided'}`,
         `Phone / WhatsApp: ${value('form-phone')}`,
         `Business type: ${value('form-biztype')}`,
         `Message: ${value('form-msg') || 'Please share the scope, availability and next steps.'}`
       ].join('\n');
       track('contact_form_submit', { page: window.location.pathname, service: service.value });
-      // Same-tab navigation works on mobile and does not depend on popup permission.
       window.location.assign(`https://wa.me/917083330914?text=${encodeURIComponent(message)}`);
     });
   }

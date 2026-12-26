@@ -1,7 +1,7 @@
 {
   "name": "krishatech",
-  "version": "1.0.0",
-  "description": "Krisha Tech - high-performance 3D websites for modern businesses and brands",
+  "version": "1.1.0",
+  "description": "Krishatech — fast static business websites, Google Maps DRM, and 1-page profile audit PNG builder",
   "main": "index.html",
   "scripts": {
     "dev": "node dev-server.js",
@@ -14,12 +14,14 @@
     "wrangler": "^4.0.0"
   },
   "keywords": [
-    "krisha-tech",
+    "krishatech",
     "web-development",
     "business-websites",
+    "digital-reputation-management",
+    "google-maps-audit",
     "whatsapp-integration",
     "static-website"
   ],
-  "author": "Krisha Tech",
+  "author": "Krishatech",
   "license": "MIT"
 }

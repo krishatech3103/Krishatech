@@ -1,203 +1,132 @@
-/* Category selection and a transparent website estimate; no decorative animation. */
+/* Category selection and transparent website estimate — sentence case, zero filler (SKILL.md). */
 (function () {
   'use strict';
   const BUSINESS_CATEGORIES = {
     clinic: {
-      id: 'clinic',
-      name: 'Speciality Clinics & Healthcare',
-      tag: 'Healthcare & OPD',
-      badge: 'High Conversion for Doctors',
-      icon: '🏥',
-      color: '#06b6d4',
-      headline: 'Build Trust with Patients & Send Appointment Enquiries on WhatsApp',
-      description: 'Designed specifically for general physicians, dentists, pediatricians, eye specialists, physiotherapists, diagnostic pathology labs, and healthcare centers.',
+      headline: 'A clear, welcoming website for your clinic',
+      description: 'Help patients check doctor qualifications, treatments, OPD timings, and clinic directions before they visit.',
       features: [
-        '👨‍⚕️ Doctor profile, degrees & credentials showcase',
-        '📅 OPD timings & consultation fee transparency',
-        '💬 1-tap WhatsApp direct appointment booking',
-        '📍 Interactive clinic location & Google directions',
-        '⭐ Patient testimonials & review highlights',
-        '🛡️ Emergency call dialer with one-tap mobile trigger'
+        'Doctor profile, degrees and clinical credentials',
+        'OPD schedule and consultation details',
+        'One-tap WhatsApp appointment enquiries',
+        'Google Maps location and landmark directions',
+        'Patient feedback and common treatment FAQs',
+        'Direct emergency phone call button on mobile'
       ],
-      pages: ['Home / Clinic Overview', 'Doctor Profile & Specialities', 'Treatments & Services', 'Patient Reviews & FAQ', 'OPD Timings & Schedule', 'Contact & Direction Map'],
-      previewTitle: 'Dr. Deshmukh Dental & Implant Clinic',
-      previewSub: 'Multi-Speciality Dental Care & Surgery',
-      stats: '45+ Monthly Patient Bookings',
-      ctaText: 'Get Clinic Website (₹2,999)',
-      whatsappMsg: "Hi Krisha Tech, I am interested in the ₹2,999 business website package for my Clinic / Healthcare practice. Please share details!"
+      pages: ['Clinic overview', 'Doctor profile & specialities', 'Treatments & services', 'Patient FAQs', 'OPD timings & schedule', 'Contact & location map'],
+      ctaText: 'Discuss a clinic website (₹2,999)',
+      whatsappMsg: 'Hi Krishatech, I am interested in the ₹2,999 business website package for my clinic. Please share details.'
     },
     retail: {
-      id: 'retail',
-      name: 'Retail Stores & Showrooms',
-      tag: 'Shops & Showrooms',
-      badge: 'Direct WhatsApp Orders',
-      icon: '🛍️',
-      color: '#f59e0b',
-      headline: 'Turn Local Shoppers into Loyal Customers with an Online Catalog',
-      description: 'Ideal for clothing boutiques, jewellery stores, electronics & mobile shops, furniture showrooms, hardware stores, and general retail outlets.',
+      headline: 'Show your collections and bring local shoppers to your store',
+      description: 'Built for clothing boutiques, jewellery showrooms, electronics shops, furniture stores, and retail outlets.',
       features: [
-        '✨ Interactive product collections & new arrival gallery',
-        '📲 Direct "Inquire on WhatsApp" button on each product',
-        '🕒 Store operating hours & holiday notifications',
-        '🗺️ Store landmark & Google Maps navigation',
-        '🎁 Festival offers, discount banners & announcement bar',
-        '⭐ Customer reviews & authentic shop photos'
+        'Organized product collections and new arrivals gallery',
+        'Direct WhatsApp product enquiry button',
+        'Opening hours and seasonal timing updates',
+        'Store landmark and Google Maps navigation',
+        'Festival offers and announcement banner',
+        'Authentic store photos and customer reviews'
       ],
-      pages: ['Home / Store Showcase', 'Product Collections', 'New Arrivals & Offers', 'About Our Store', 'Customer Reviews', 'Visit Us / Contact Map'],
-      previewTitle: 'Ambika Fashion & Jewellery Studio',
-      previewSub: 'Curated Designer Wear & Accessories',
-      stats: '60+ Direct WhatsApp Inquiries',
-      ctaText: 'Get Retail Website (₹2,999)',
-      whatsappMsg: "Hi Krisha Tech, I am interested in the ₹2,999 website package for my Retail Shop / Showroom. Please share details!"
+      pages: ['Store showcase', 'Product collections', 'New arrivals & offers', 'About our store', 'Customer reviews', 'Visit us & map'],
+      ctaText: 'Discuss a retail website (₹2,999)',
+      whatsappMsg: 'Hi Krishatech, I am interested in the ₹2,999 website package for my retail shop / showroom. Please share details.'
     },
     cctv: {
-      id: 'cctv',
-      name: 'CCTV & Security Solutions',
-      tag: 'Security & Tech',
-      badge: 'Quotation Generator',
-      icon: '📹',
-      color: '#6366f1',
-      headline: 'Showcase Camera Packages & Receive Commercial Quotation Requests',
-      description: 'Tailored for CCTV technicians, biometric access contractors, solar installation agencies, and networking specialists.',
+      headline: 'Present camera packages clearly and receive quote requests',
+      description: 'Tailored for CCTV installers, biometric access technicians, solar agencies, and networking contractors.',
       features: [
-        '📹 Complete 4, 8 & 16 channel camera package comparison',
-        '💡 Quick quote selector with direct WhatsApp pre-filled estimate',
-        '🏢 Commercial & residential project photo gallery',
-        '🔧 Annual Maintenance Contract (AMC) service plans',
-        '🏷️ Authorized brand logos (CP Plus, Hikvision, Dahua)',
-        '☎️ Instant emergency technical support dialer'
+        '4, 8 and 16 channel camera package comparisons',
+        'Quick quote request pre-filled for WhatsApp',
+        'Commercial and residential installation gallery',
+        'Annual maintenance contract (AMC) plan details',
+        'Supported hardware brands and warranty notes',
+        'Direct technical support phone dialer'
       ],
-      pages: ['Home / Security Overview', 'CCTV Packages & Pricing', 'Commercial Projects & Gallery', 'AMC Maintenance Plans', 'Client Reviews', 'Get Free Quote'],
-      previewTitle: 'Smart Shield CCTV & Security Systems',
-      previewSub: 'Enterprise & Smart Home Surveillance',
-      stats: '35+ Commercial Quote Requests',
-      ctaText: 'Get CCTV Website (₹2,999)',
-      whatsappMsg: "Hi Krisha Tech, I am interested in the ₹2,999 website package for my CCTV & Security installation business. Please share details!"
+      pages: ['Security overview', 'CCTV packages & pricing', 'Installation gallery', 'AMC maintenance plans', 'Client feedback', 'Request a quote'],
+      ctaText: 'Discuss a CCTV website (₹2,999)',
+      whatsappMsg: 'Hi Krishatech, I am interested in the ₹2,999 website package for my CCTV & security business. Please share details.'
     },
     events: {
-      id: 'events',
-      name: 'Events, Wedding Decor & Catering',
-      tag: 'Decor & Celebrations',
-      badge: 'Visual Portfolio Focus',
-      icon: '🎉',
-      color: '#ec4899',
-      headline: 'A clear portfolio for your events and wedding work',
-      description: 'Built for wedding mandap decorators, floral artists, event planners, banquet halls, birthday decorators, and catering services.',
+      headline: 'A visual portfolio for weddings, decor and catering',
+      description: 'Designed for wedding decorators, event planners, banquet halls, floral artists, and catering teams.',
       features: [
-        '📸 Photo galleries categorized by event type',
-        '💒 Wedding stage, haldi, mehendi & reception theme showcases',
-        '🍽️ Catering menu options & package pricing details',
-        '📅 Date availability inquiry on WhatsApp',
-        '💬 Video testimonial highlights & customer quotes',
-        '📋 Clear breakdown of included decor equipment'
+        'Photo galleries grouped by ceremony and theme',
+        'Stage, haldi, mehendi and reception showcases',
+        'Catering menu options and package inclusions',
+        'Event date availability enquiry on WhatsApp',
+        'Client stories and event highlights',
+        'Clear breakdown of included decor and sound setup'
       ],
-      pages: ['Home / Grand Showcase', 'Wedding & Reception Decor', 'Birthday & Haldi Themes', 'Catering & Menus', 'Event Gallery', 'Check Date Availability'],
-      previewTitle: 'Royal Celebration Events & Mandap',
-      previewSub: 'Grand Luxury Weddings & Corporate Events',
-      stats: '28+ High-Ticket Event Bookings',
-      ctaText: 'Get Event Website (₹2,999)',
-      whatsappMsg: "Hi Krisha Tech, I am interested in the ₹2,999 website package for my Events & Decoration business. Please share details!"
+      pages: ['Portfolio showcase', 'Wedding & reception decor', 'Haldi & celebration themes', 'Catering & menus', 'Event photo gallery', 'Check date availability'],
+      ctaText: 'Discuss an events website (₹2,999)',
+      whatsappMsg: 'Hi Krishatech, I am interested in the ₹2,999 website package for my events & decoration business. Please share details.'
     },
     'home-services': {
-      id: 'home-services',
-      name: 'Home Services & Contractors',
-      tag: 'Doorstep & Maintenance',
-      badge: 'Fast One-Tap Call',
-      icon: '🔧',
-      color: '#10b981',
-      headline: 'One-Tap Emergency Calling for Doorstep Technicians & Contractors',
-      description: 'Built for AC repair technicians, electricians, plumbers, painters, pest control specialists, and civil contractors.',
+      headline: 'Fast mobile calling and clear rate cards for doorstep services',
+      description: 'Built for AC technicians, electricians, plumbers, painters, pest control teams, and local contractors.',
       features: [
-        '📞 Prominent one-tap call button that connects immediately',
-        '💰 Transparent rate card for inspection & common fixes',
-        '🚚 Rapid on-demand doorstep service & maintenance',
-        '⚡ Quick booking form with instant WhatsApp dispatch',
-        '⭐ Verified local homeowner ratings and reviews',
-        '🛡️ Service warranty badge for peace of mind'
+        'Prominent one-tap call button for urgent repairs',
+        'Transparent inspection and common repair rate card',
+        'Clear list of covered neighbourhoods and areas',
+        'Quick WhatsApp service booking with address details',
+        'Local homeowner reviews and completed work photos',
+        'Service warranty and safety commitments'
       ],
-      pages: ['Home / Fast Dispatch', 'Our Repair Services', 'Transparent Pricing Card', 'Customer Feedback', 'Service Coverage Areas', 'Call / Book Technician'],
-      previewTitle: 'Apex Express AC & Electrical Services',
-      previewSub: 'Doorstep Repair & Installation • 45 Min Response',
-      stats: '75+ Monthly Urgent Service Calls',
-      ctaText: 'Get Home Service Website (₹2,999)',
-      whatsappMsg: "Hi Krisha Tech, I am interested in the ₹2,999 website package for my Home Services / AC Repair business. Please share details!"
+      pages: ['Fast service dispatch', 'Repair & installation services', 'Standard rate card', 'Customer reviews', 'Areas we serve', 'Book a technician'],
+      ctaText: 'Discuss a home services website (₹2,999)',
+      whatsappMsg: 'Hi Krishatech, I am interested in the ₹2,999 website package for my home services business. Please share details.'
     },
     coaching: {
-      id: 'coaching',
-      name: 'Coaching Classes & Academies',
-      tag: 'Education & Tuitions',
-      badge: 'Admission Enquiries',
-      icon: '📚',
-      color: '#8b5cf6',
-      headline: 'Showcase Top Results, Course Curriculum & Fill Your Batches Fast',
-      description: 'Ideal for board tuitions (8th-12th, MHT-CET, NEET, JEE), spoken English academies, computer training institutes, and dance & music schools.',
+      headline: 'Share batch timings, syllabus and results with parents and students',
+      description: 'Ideal for school and board tuitions, CET/NEET/JEE coaching, language classes, computer institutes, and academies.',
       features: [
-        '🏆 Past board exam & competitive exam toppers honor wall',
-        '📖 Detailed course syllabus & study material breakdown',
-        '⏰ Morning & evening batch timings with seat vacancy indicator',
-        '🎓 Qualified faculty credentials & teaching methodology',
-        '📝 1-click Free Demo Class registration via WhatsApp',
-        '📍 Institute address, classroom photos & directions'
+        'Board and competitive exam results showcase',
+        'Course syllabus and batch schedule breakdown',
+        'Morning and evening batch availability',
+        'Faculty qualifications and teaching approach',
+        'One-tap free demo class registration on WhatsApp',
+        'Classroom photos and institute directions'
       ],
-      pages: ['Home / Academy Overview', 'Courses & Batches', 'Toppers & Results', 'Faculty Profiles', 'Photo Gallery', 'Admission & Demo Class'],
-      previewTitle: 'Apex Science & Math Academy',
-      previewSub: 'Std 9th to 12th • JEE & NEET Foundation Batch',
-      stats: '50+ Free Demo Class Leads',
-      ctaText: 'Get Coaching Website (₹2,999)',
-      whatsappMsg: "Hi Krisha Tech, I am interested in the ₹2,999 website package for my Coaching Classes / Academy. Please share details!"
+      pages: ['Academy overview', 'Courses & batch timings', 'Student results', 'Faculty profiles', 'Classroom gallery', 'Book a demo class'],
+      ctaText: 'Discuss a coaching website (₹2,999)',
+      whatsappMsg: 'Hi Krishatech, I am interested in the ₹2,999 website package for my coaching institute. Please share details.'
     },
     restaurant: {
-      id: 'restaurant',
-      name: 'Restaurants, Cafes & Bakeries',
-      tag: 'Food & Dining',
-      badge: '3D Menu & Table Booking',
-      icon: '🍽️',
-      color: '#f43f5e',
-      headline: 'Mouthwatering 3D Menu Showcase & WhatsApp Table Reservations',
-      description: 'Crafted for multi-cuisine family restaurants, pure veg thali dining, chic cafes, cloud kitchens, and bakeries.',
+      headline: 'A mobile-friendly menu and easy table enquiries for diners',
+      description: 'Crafted for family restaurants, pure-veg dining halls, cafes, lodges, cloud kitchens, and bakeries.',
       features: [
-        '🍕 Beautiful digital menu categorized by Starters, Mains & Desserts',
-        '🍷 Chef special recommendation cards with dietary badges',
-        '🪑 WhatsApp 1-tap table reservation & party inquiry',
-        '🛵 Direct links to Zomato & Swiggy delivery profiles',
-        '📸 Ambiance and interior photo gallery',
-        '🗺️ Location with parking info and operating hours'
+        'Clean digital menu organized by starters, mains and specials',
+        'House specialities with clear dietary labels',
+        'One-tap WhatsApp table reservation and group enquiries',
+        'Direct links to delivery platforms where applicable',
+        'Dining room and food photography gallery',
+        'Google Maps directions, parking notes and timings'
       ],
-      pages: ['Home / Dining Experience', 'Complete Food Menu', 'Chef Specials', 'Ambiance Gallery', 'Customer Reviews', 'Reserve Table / Directions'],
-      previewTitle: 'The Spice Garden Family Dining',
-      previewSub: 'Artisanal Dining & Multi-Cuisine Gourmet',
-      stats: '90+ Table Inquiries & Menu Views',
-      ctaText: 'Get Restaurant Website (₹2,999)',
-      whatsappMsg: "Hi Krisha Tech, I am interested in the ₹2,999 website package for my Restaurant / Cafe business. Please share details!"
+      pages: ['Dining overview', 'Full food menu', 'Chef & house specials', 'Ambiance gallery', 'Guest reviews', 'Table enquiry & map'],
+      ctaText: 'Discuss a restaurant website (₹2,999)',
+      whatsappMsg: 'Hi Krishatech, I am interested in the ₹2,999 website package for my restaurant / cafe. Please share details.'
     },
     auto: {
-      id: 'auto',
-      name: 'Automobile Garages & Detailing',
-      tag: 'Auto Care & Workshop',
-      badge: 'Service Booking',
-      icon: '🚗',
-      color: '#eab308',
-      headline: 'Professional Workshop Presence with Doorstep Pickup Booking',
-      description: 'Ideal for multi-brand car workshops, two-wheeler service centers, ceramic coating & detailing studios, and tyre alignment shops.',
+      headline: 'Show workshop packages and simplify service bookings',
+      description: 'Built for multi-brand car garages, two-wheeler workshops, ceramic detailing studios, and tyre centers.',
       features: [
-        '🛞 Periodic maintenance package comparison (Basic, Standard, Deep)',
-        '✨ Ceramic coating, PPF & interior spa showcase with before/after photos',
-        '🚗 Free doorstep vehicle pickup & drop inquiry via WhatsApp',
-        '🛠️ Genuine spare parts guarantee & transparent estimate policy',
-        '⭐ Customer vehicle handover stories and testimonials',
-        '📍 Workshop location with easy drive-in map directions'
+        'Periodic service package comparisons',
+        'Detailing, coating and repair before/after gallery',
+        'Vehicle pickup and service slot enquiry via WhatsApp',
+        'Spare parts and transparent estimate policy',
+        'Customer handover photos and reviews',
+        'Workshop map link for easy drive-in navigation'
       ],
-      pages: ['Home / Workshop Tour', 'Service Packages & Pricing', 'Car Detailing & PPF', 'Customer Testimonials', 'Spare Parts Quality', 'Book Vehicle Pickup'],
-      previewTitle: 'Torque Auto Care & Detailing Studio',
-      previewSub: 'Multi-Brand Car Service & Ceramic Detailing',
-      stats: '40+ Vehicle Service Bookings',
-      ctaText: 'Get Auto Care Website (₹2,999)',
-      whatsappMsg: "Hi Krisha Tech, I am interested in the ₹2,999 website package for my Automobile Garage / Detailing business. Please share details!"
+      pages: ['Workshop overview', 'Service packages', 'Detailing & repairs', 'Customer reviews', 'Parts & quality', 'Book a service slot'],
+      ctaText: 'Discuss an automotive website (₹2,999)',
+      whatsappMsg: 'Hi Krishatech, I am interested in the ₹2,999 website package for my garage / detailing studio. Please share details.'
     }
   };
+
   const tabs = Array.from(document.querySelectorAll('[data-category]'));
   const panel = document.getElementById('category-panel');
-  const clean = (text) => text.replace(/^[^A-Za-z0-9₹]+/u, '');
+
   function selectCategory(tab) {
     const category = BUSINESS_CATEGORIES[tab.dataset.category];
     if (!category || !panel) return;
@@ -214,7 +143,7 @@
       const list = document.getElementById(id);
       list.replaceChildren(...values.map((text) => {
         const item = document.createElement('li');
-        item.textContent = clean(text);
+        item.textContent = text;
         return item;
       }));
     };
@@ -224,6 +153,7 @@
     cta.textContent = category.ctaText;
     cta.href = `https://wa.me/917083330914?text=${encodeURIComponent(category.whatsappMsg)}`;
   }
+
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectCategory(tab));
     tab.addEventListener('keydown', (event) => {

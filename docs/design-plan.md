@@ -1,54 +1,30 @@
-# Krishatech website refresh
+# Krishatech Website & DRM Audit Studio — Design Plan
 
-Applied guidance: the repository's `SKILL.md` (`frontend-design`).
+Applied guidance: `SKILL.md` (`frontend-design`) and Modern Web Guidance.
 
-## Design plan, reviewed before implementation
+## Pass 1 — Token System & Layout Concept
 
-Audience: owners of hotels, lodges, resorts, clinics, shops and service businesses.
-Primary task: understand website and Google Maps reputation services, compare the
-correct packages, then call Sandeep or prepare an enquiry through WhatsApp.
+- **Audience**: Owners of hotels, lodges, yatri niwas stays, clinics, restaurants, retail showrooms, and local service businesses in Maharashtra & across India — plus Sandeep generating 1-page Google Maps audits on mobile or desktop.
+- **Palette**:
+  - Midnight Sapphire `#0b1e38` (hero & footer anchor)
+  - Royal Indigo `#2721a8` (DRM Audit studio & report CTA accent)
+  - Emerald Teal `#087d72` / `#0ea596` (primary service & WhatsApp actions)
+  - Frosted Porcelain `#f4f8fc` + Translucent White `rgba(255, 255, 255, 0.72–0.88)` (glassmorphism planes over soft sapphire/mint light washes)
+  - Report Amber `#c96a08` on `#fbfbe6` (strictly for rating/website attention states inside the audit report)
+- **Typography**:
+  - Zero-network system stack (`"Plus Jakarta Sans", "Trebuchet MS", system-ui, "Segoe UI", sans-serif`) for instant 0ms font rendering, sentence-case headings, `tabular-nums` for prices, ratings, and review counts.
+- **Layout**:
+  - Persistent frosted-glass header with 1-click `Profile Audit` pill (`/drm/`).
+  - Asymmetric hero (`1.08fr 0.92fr`) with a frosted glass bezel framing the business-discovery map preview.
+  - Dedicated `/drm/` studio: two-column workspace (`Controls & industry presets | Sticky 1-page live report sheet`) that exports a `1720px`-wide 2x Retina PNG via zero-dependency HTML5 Canvas 2D.
 
-Palette: deep navy `#142e50`, blue `#23488a`, teal `#087d72`, mint `#eaf6f3`,
-paper white `#ffffff`, pale blue `#f3f7fa`. These come from the supplied DRM flyer.
-Typography: locally available Trebuchet MS for expressive, compact headings;
-Segoe UI and system sans-serif for readable body copy. No font network requests.
-Layout: left-aligned copy and generous gutters; a navy opening composition with
-a static business-discovery illustration, followed by white service sections.
-Pricing uses aligned comparison columns with a distinct annual offer.
+```
+Header (Frosted Glass): Brand | Services | Google Maps & DRM | [Profile Audit] | Portfolio | About | Contact
+/drm/ Studio:           Compact Hero -> [Left: Preset Chips + Business Inputs | Right: Live 1-Page Audit Sheet + PNG Export] -> DRM Plans
+```
 
-    Header: brand | services | DRM | portfolio | about | contact
-    Hero: concrete promise + contact actions | static business preview
-    Services: business website | managed Google Maps presence
-    DRM: what is managed -> three plans -> free profile check
-    Categories + estimate -> process -> questions -> contact
+## Pass 2 — Critique & Revisions Against `SKILL.md`
 
-Review: rejected the existing animated neon/3D treatment because it distracts
-from local business information and consumes rendering work. Rejected a
-generic growth dashboard and invented performance figures; the memorable
-element is the business-discovery illustration, with a quiet surrounding UI.
-Use sentence case, real package prices, restrained borders and no entrance
-animations. Preserve category selection, price estimation and enquiry flows.
-
-## Content and technical decisions
-
-- DRM: ₹599 / 1 month; ₹3,299 / 6 months; ₹6,999 / 1 year.
-- All: replies to new reviews and reviews from the last 60 days, counter QR,
-  monthly WhatsApp report, permission-based access without sharing passwords.
-- Six months adds photos, timings and offer updates. Annual includes those
-  services plus a free .com domain and 4–5 page business website. Availability
-  and renewal details are confirmed before booking; no renewal price invented.
-- State honest customer feedback and growth goals; never promise a rating,
-  Google ranking, review volume or booking return.
-- Render services and prices in HTML, with matching structured data,
-  canonical links, sitemap and absolute sharing-image URLs.
-- Keep the static architecture; remove decorative script requests. Use a
-  small shared script, accessible native disclosures and keyboard navigation.
-- Verify mobile/desktop screenshots, routes, local links, metadata, offer data,
-  calculator, category controls and plan-specific enquiry submission.
-
-## Implementation critique
-
-The illustration explains discovery rather than presenting fabricated analytics.
-The annual plan is highlighted through a teal border, not motion. Shared header,
-footer and typography keep supporting pages consistent. All core content and
-contact links remain available without JavaScript.
+1. **Codebase consistency fixes**: Removed leftover `"3D Demos"`, `"3D Menu"`, `"digital powerhouse"` sales filler, emoji card icons, and `'→'` link suffixes from `portfolio.html`, `about.html`, and `js/category-studio.js`. Added missing stylesheet rules for `.demo-notice`, `.mini-list`, `.legal-doc`, and `.legal-card`. Removed dead `js/webgl-3d.js` and `js/particles.js` files.
+2. **Restrained, readable glassmorphism**: Kept translucent frosted panels above `7:1` text contrast, paired with `prefers-reduced-transparency` fallbacks and lighter mobile blur radius (`10px`) with `background-attachment: scroll` on viewports `<= 900px` to preserve smooth 60fps scrolling. Kept the inner 1-page Audit Report Sheet pure white (`#ffffff`) inside a frosted glass outer bezel so screen preview, print, and PNG export match the physical/WhatsApp report layout faithfully.
+3. **Speed & instant navigation**: Compressed the navbar logo from `18.6 KB` PNG to `1.2 KB` WebP (`<picture>` with PNG fallback), enabled Cross-Document View Transitions (`140ms`), added Speculation Rules (`prefetch` + `prerender`) with a lightweight hover/touch prefetch fallback for non-Chromium browsers, removed bfcache-blocking `Cache-Control: no-store`, added Brotli/Gzip compression to `dev-server.js`, and applied `content-visibility: auto` to below-the-fold sections.
